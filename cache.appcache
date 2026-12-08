@@ -1,9 +1,10 @@
 CACHE MANIFEST
 # mansoor0x Afterglow GoldHEN offline cache
-# build: mansoor0x-1402-final-1
+# build: mansoor0x-1402-final-2
 
 CACHE:
 index.html
+exploit.html
 jb.html
 launch.js
 exploit.js
@@ -30,3 +31,4 @@ FALLBACK:
 
 NETWORK:
 *
+
