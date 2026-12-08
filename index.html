@@ -4,19 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>mansoor0x GoldHEN 14.02</title>
-</head>
-<body>
-  <header><h1>mansoor0x</h1><p>GoldHEN · PS4 14.02</p></header>
-  <main>
-    <p>Starting GoldHEN automatically…</p>
-    <p id="count" aria-live="polite">Preparing…</p>
-    <p id="cache" aria-live="polite"></p>
-    <form id="pick" hidden>
-      <input type="radio" name="payload" value="goldhen" checked>
-      <input type="checkbox" id="auto" checked>
-    </form>
-  </main>
-  <footer>by mansoor0x · 1_X @ZeroMan</footer>
-  <script src="launch.js"></script>
-</body>
-</html>
+  <style>
+    :root {
+      --bg: #08060e;
+      --card: #130f21;
+      --border: #34235c;
+      --text: #f3efff;
+      --muted: #b09fd6;
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #22133d 0%, var(--bg) 68%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+    }
+
+    header, main, footer {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header
+
