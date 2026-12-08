@@ -1,9 +1,90 @@
-doctype html>
+<!doctype html>
 <html lang="en" manifest="cache.appcache">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>mansoor0x GoldHEN 14.02</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.24), transparent 55%),
+        linear-gradient(180deg, #0d0718 0%, #06040b 100%);
+      color: #f5efff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    header, main, footer {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(20, 11, 36, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    header {
+      border-top: 3px solid #a855f7;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.7rem;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+    }
+
+    header p {
+      margin: 6px 0 0;
+      color: #c084fc;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    main p:first-child {
+      margin-top: 0;
+      color: #c4b5fd;
+      font-size: 0.98rem;
+    }
+
+    #count, #cache {
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 10px 0 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    #cache:empty {
+      display: none;
+    }
+
+    footer {
+      margin-bottom: 0;
+      padding: 14px 20px;
+      color: #b794f4;
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
 <body>
   <header><h1>mansoor0x</h1><p>GoldHEN · PS4 14.02</p></header>
