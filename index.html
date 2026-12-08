@@ -47,20 +47,6 @@
       --box-border: rgba(125, 211, 252, 0.34);
     }
 
-    body[data-theme="crimson"] {
-      --bg-radial: rgba(239, 68, 68, 0.22);
-      --bg-top: #24090d;
-      --bg-bottom: #0c0406;
-      --card-bg: rgba(38, 12, 17, 0.92);
-      --border: rgba(248, 113, 113, 0.36);
-      --accent: #ef4444;
-      --accent-light: #fca5a5;
-      --text: #fff1f2;
-      --muted: #fecaca;
-      --box-bg: rgba(239, 68, 68, 0.15);
-      --box-border: rgba(252, 165, 165, 0.35);
-    }
-
     * {
       box-sizing: border-box;
     }
@@ -178,4 +164,53 @@
   <div class="theme-bar" aria-label="Theme selector">
     <span class="theme-label">Theme / Background:</span>
     <button type="button" class="theme-btn" data-theme="brown" onclick="applySiteTheme('brown')">Brown</button>
-    <button type="button" class="theme-btn" data-theme="purple"
+    <button type="button" class="theme-btn" data-theme="purple" onclick="applySiteTheme('purple')">Purple</button>
+    <button type="button" class="theme-btn" data-theme="blue" onclick="applySiteTheme('blue')">Blue</button>
+  </div>
+  <main>
+    <p>Starting GoldHEN automatically…</p>
+    <p id="count" aria-live="polite">Preparing…</p>
+    <p id="cache" aria-live="polite"></p>
+    <form id="pick" hidden>
+      <input type="radio" name="payload" value="goldhen" checked>
+      <input type="checkbox" id="auto" checked>
+    </form>
+  </main>
+  <footer>by mansoor0x · 1_X @ZeroMan</footer>
+  <script>
+    (function initTheme() {
+      const saved = (function () {
+        try {
+          const val = localStorage.getItem("relapse_theme") || "brown";
+          return val === "crimson" ? "brown" : val;
+        } catch (_) {
+          return "brown";
+        }
+      })();
+      setThemeVisuals(saved);
+    })();
+
+    function setThemeVisuals(themeName) {
+      const valid = ["brown", "purple", "blue"];
+      const chosen = valid.includes(themeName) ? themeName : "brown";
+      document.body.setAttribute("data-theme", chosen);
+      const buttons = document.querySelectorAll(".theme-btn");
+      buttons.forEach(function (btn) {
+        if (btn.getAttribute("data-theme") === chosen) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+    }
+
+    function applySiteTheme(themeName) {
+      setThemeVisuals(themeName);
+      try {
+        localStorage.setItem("relapse_theme", themeName);
+      } catch (_) {}
+    }
+  </script>
+  <script src="launch.js"></script>
+</body>
+</html>
