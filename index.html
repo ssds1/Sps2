@@ -19,20 +19,6 @@
       --box-border: rgba(216, 163, 115, 0.34);
     }
 
-    body[data-theme="purple"] {
-      --bg-radial: rgba(168, 85, 247, 0.24);
-      --bg-top: #120924;
-      --bg-bottom: #06040b;
-      --card-bg: rgba(22, 12, 40, 0.92);
-      --border: rgba(168, 85, 247, 0.38);
-      --accent: #a855f7;
-      --accent-light: #c084fc;
-      --text: #f5efff;
-      --muted: #d8b4fe;
-      --box-bg: rgba(168, 85, 247, 0.16);
-      --box-border: rgba(192, 132, 252, 0.36);
-    }
-
     body[data-theme="blue"] {
       --bg-radial: rgba(56, 189, 248, 0.22);
       --bg-top: #091629;
@@ -45,6 +31,20 @@
       --muted: #bae6fd;
       --box-bg: rgba(56, 189, 248, 0.14);
       --box-border: rgba(125, 211, 252, 0.34);
+    }
+
+    body[data-theme="crimson"] {
+      --bg-radial: rgba(239, 68, 68, 0.22);
+      --bg-top: #24090d;
+      --bg-bottom: #0c0406;
+      --card-bg: rgba(38, 12, 17, 0.92);
+      --border: rgba(248, 113, 113, 0.36);
+      --accent: #ef4444;
+      --accent-light: #fca5a5;
+      --text: #fff1f2;
+      --muted: #fecaca;
+      --box-bg: rgba(239, 68, 68, 0.15);
+      --box-border: rgba(252, 165, 165, 0.35);
     }
 
     * {
@@ -164,8 +164,8 @@
   <div class="theme-bar" aria-label="Theme selector">
     <span class="theme-label">Theme / Background:</span>
     <button type="button" class="theme-btn" data-theme="brown" onclick="applySiteTheme('brown')">Brown</button>
-    <button type="button" class="theme-btn" data-theme="purple" onclick="applySiteTheme('purple')">Purple</button>
     <button type="button" class="theme-btn" data-theme="blue" onclick="applySiteTheme('blue')">Blue</button>
+    <button type="button" class="theme-btn" data-theme="crimson" onclick="applySiteTheme('crimson')">Red</button>
   </div>
   <main>
     <p>Starting GoldHEN automatically…</p>
@@ -182,7 +182,7 @@
       const saved = (function () {
         try {
           const val = localStorage.getItem("relapse_theme") || "brown";
-          return val === "crimson" ? "brown" : val;
+          return val === "purple" ? "brown" : val;
         } catch (_) {
           return "brown";
         }
@@ -191,7 +191,7 @@
     })();
 
     function setThemeVisuals(themeName) {
-      const valid = ["brown", "purple", "blue"];
+      const valid = ["brown", "blue", "crimson"];
       const chosen = valid.includes(themeName) ? themeName : "brown";
       document.body.setAttribute("data-theme", chosen);
       const buttons = document.querySelectorAll(".theme-btn");
